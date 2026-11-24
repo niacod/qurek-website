@@ -198,7 +198,7 @@ FAQS = [
     ("Is Acatability therapy or a medical app?", "No. It's a daily habit app, not a treatment. If you're struggling, please talk to a doctor. In the UK and Ireland you can call Samaritans free on 116 123."),
     ("Is it on Android?", "Not yet. Acatability is made for iPhone and iPad."),
     ("Where do I get Acatability?", "On the App Store. It's free to download."),
-    ("Where is my data kept?", "On servers in London. No ads, no tracking, no analytics. You can delete your account any time in the app."),
+    ("Where is my data kept?", "On servers in London. No ads, no tracking. Only anonymous usage counts, and you can turn them off. You can delete your account any time in the app."),
     ("Who makes Acatability?", "Qurek Limited, a small company in England and Wales. Say hi at info@qurek.biz."),
 ]
 
@@ -437,7 +437,7 @@ home_body = f"""
           <ul class="ticks">
             <li>Your journal is never shown to anyone.</li>
             <li>You pick what friends see: gratitude, minutes, or nothing.</li>
-            <li>No ads. No tracking. No analytics.</li>
+            <li>No ads. No tracking. No personal analytics.</li>
             <li>Stored in London. Delete your account any time.</li>
           </ul>
         </div>
@@ -1039,7 +1039,7 @@ write("llms.txt", f"""# Acatability
 - The cat: 6 colours, you name it; it cheers, meows, purrs, brings gifts (30 to find) and never tells you off.
 - Also: free week/month/year recaps, history with search and calendar, home-screen widget, one optional gentle reminder a day.
 - Price: Solo free for good. Pact £4.99/month or £34.99/year. Founding Pact £40 one payment, on sale until 31 December 2026. 14-day free trial the first time you subscribe (Apple's trial; it becomes the paid plan unless cancelled).
-- Privacy: no ads, no tracking, no analytics. Data stored in London (UK). Delete your account any time.
+- Privacy: no ads, no tracking. Anonymous usage counts only (TelemetryDeck), can be turned off. Data stored in London (UK). Delete your account any time.
 - Not a medical or therapy app; makes no health claims.
 - Contact: info@qurek.biz
 
