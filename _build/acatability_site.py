@@ -3,11 +3,11 @@ llms.txt. Edit the words here, then run from the repo root:
     python3 _build/acatability_site.py
 (GitHub Pages skips folders starting with "_", so this file is not published.)
 Styles live in acatability/site.css (the app's Macaron Stationery look), the cat in acatability/cat.js."""
-import json, os, html
+import json, os, html, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://qurek.biz"
-TODAY = "2026-11-27"
+TODAY = "2026-12-02"
 # Out since 24 Nov 2026. Every "get the app" link goes here.
 APP_STORE_URL = "https://apps.apple.com/app/id6805119917"
 
@@ -608,16 +608,25 @@ write("acatability/faq/index.html", page(
 
 # ---------------------------------------------------------------- Guides
 GUIDES = []
+READ_MIN = {}  # slug -> minutes, from the word count (about 200 words a minute)
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
 
-def guide(slug, title, desc, short, sections, tip):
+def long_date(iso):  # "2026-12-02" -> "2 December 2026"
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+
+def guide(slug, title, desc, short, sections, tip, published="2026-10-18"):
     GUIDES.append((slug, title, short))
+    words = len(re.sub(r"<[^>]+>", " ", sections).split())
+    READ_MIN[slug] = max(2, round(words / 200))
     path = f"/acatability/guides/{slug}/"
     body = f"""
     <div class="wrap">
       <p class="crumbs"><a href="/acatability/">Home</a> · <a href="/acatability/guides/">Guides</a> · {esc(short)}</p>
       <article class="article">
         <h1>{esc(title)}</h1>
-        <p class="meta">By the Acatability team · {TODAY[8:]} October 2026 · 3 min read</p>
+        <p class="meta">By the Acatability team · {long_date(published)} · {READ_MIN[slug]} min read</p>
 {sections}
         <div class="note card tinted">
           <h2 class="h3">{spark()} How Acatability helps</h2>
@@ -626,7 +635,7 @@ def guide(slug, title, desc, short, sections, tip):
         </div>
       </article>
     </div>"""
-    ld = {"@type": "Article", "headline": title, "description": desc, "datePublished": TODAY, "dateModified": TODAY,
+    ld = {"@type": "Article", "headline": title, "description": desc, "datePublished": published, "dateModified": published,
           "author": {"@id": f"{BASE}/#org"}, "publisher": {"@id": f"{BASE}/#org"}, "mainEntityOfPage": BASE + path,
           "image": f"{BASE}/acatability/img/og.png", "inLanguage": "en-GB"}
     write(f"acatability/guides/{slug}/index.html", page(
@@ -712,7 +721,166 @@ guide("gratitude-on-hard-days", "What to write in a gratitude journal on a hard 
         <p>A journal is not a replacement for real support. Talk to someone you trust or a doctor. In the UK and Ireland, Samaritans are free on 116 123, any time.</p>""",
       "Each Acatability check-in has a space for a few good things, and the app reminds you: notice the good, even on rough days. Your pact can see your gratitude only if you choose to share it.")
 
-cards = "\n".join(f"""          <a class="card guide-card" href="/acatability/guides/{s}/">{spark()}<h2 class="h3">{esc(t)}</h2><p class="muted">3 min read</p></a>""" for s, t, _ in GUIDES)
+guide("self-care-journal-prompts", "40 self-care journal prompts for any day",
+      "40 gentle self-care journal prompts sorted by how your day went: to arrive, small good things, rest, feeling proud, people, looking ahead and hard days. One line is enough.",
+      "Self-care journal prompts", """
+        <p>A blank page is hard. A good question makes it easy. Here are 40 small self-care journal prompts, sorted by how your day went. Many of them are the questions our cat asks in the app.</p>
+        <h2>How to use these prompts</h2>
+        <ul>
+          <li><strong>Pick one.</strong> Not all 40. One question a day is plenty.</li>
+          <li><strong>One line is enough.</strong> "Tea in the garden" is a full answer.</li>
+          <li><strong>Same time, same place.</strong> With your morning coffee or in bed at night. A fixed cue makes it a habit.</li>
+          <li><strong>Be honest, not nice.</strong> Nobody is grading this. A journal that only says "great day!" stops being useful.</li>
+        </ul>
+        <h2>To arrive</h2>
+        <p>For when you sit down and don't know where to start.</p>
+        <ol>
+          <li>How do you feel right now, in three words?</li>
+          <li>What does your body need today?</li>
+          <li>What's taking up the most space in your head?</li>
+          <li>What would make today feel a little lighter?</li>
+          <li>What colour was your day?</li>
+        </ol>
+        <h2>Small good things</h2>
+        <p>Noticing small good things is a skill. These help you practise it.</p>
+        <ol start="6">
+          <li>What made you smile today?</li>
+          <li>What went right, even a small thing?</li>
+          <li>What little thing are you thankful for?</li>
+          <li>What did you see that was beautiful?</li>
+          <li>What smell or sound would you keep from today?</li>
+          <li>What made your heart feel warm?</li>
+          <li>What surprised you today, in a nice way?</li>
+        </ol>
+        <h2>Rest and slowing down</h2>
+        <p>For busy weeks, when rest feels like something you have to earn.</p>
+        <ol start="13">
+          <li>What helped you rest today?</li>
+          <li>What was the calmest part of your day?</li>
+          <li>What did you enjoy doing slowly today?</li>
+          <li>What can you say no to this week?</li>
+          <li>Where did you feel at home today?</li>
+          <li>What's one thing that can wait until tomorrow?</li>
+        </ol>
+        <h2>Feeling proud</h2>
+        <p>Most of us skip straight past what we did well. Stop and write it down.</p>
+        <ol start="19">
+          <li>What are you proud of today?</li>
+          <li>What did you finish, even a tiny part?</li>
+          <li>What did you do that took a little courage?</li>
+          <li>What did you do just for you?</li>
+          <li>What small win would you like to celebrate?</li>
+          <li>What would you say to a friend who had your day?</li>
+        </ol>
+        <h2>People</h2>
+        <p>Self-care isn't only alone time. The people around you count too.</p>
+        <ol start="25">
+          <li>Who was kind to you today?</li>
+          <li>Who made your day a bit brighter?</li>
+          <li>What kind thing did you do for someone?</li>
+          <li>Who would you like to thank today?</li>
+          <li>Who do you miss, and could you message them?</li>
+          <li>What would you tell a friend about today?</li>
+        </ol>
+        <h2>Looking ahead</h2>
+        <p>Good for the morning, or as the last question before bed.</p>
+        <ol start="31">
+          <li>What are you looking forward to?</li>
+          <li>What would you like more of tomorrow?</li>
+          <li>What's one small thing you'll do for yourself tomorrow?</li>
+          <li>What do you hope tomorrow brings?</li>
+          <li>What moment from today would you like to remember?</li>
+        </ol>
+        <h2>For hard days</h2>
+        <p>On a bad day, skip the cheerful questions. These are smaller and more honest.</p>
+        <ol start="36">
+          <li>What got you through today, even barely?</li>
+          <li>What's one thing that was okay?</li>
+          <li>What would help, even a little, right now?</li>
+          <li>Who could you text tonight?</li>
+          <li>What can you put down before bed?</li>
+        </ol>
+        <p>For more, see <a href="/acatability/guides/gratitude-on-hard-days/">what to write in a gratitude journal on a hard day</a>. A journal is not a replacement for real support. If hard days keep coming, talk to someone you trust or a doctor. In the UK and Ireland, Samaritans are free on 116 123, any time.</p>
+        <h2>Make it stick</h2>
+        <p>The prompt matters less than showing up. Two ideas that help:</p>
+        <ul>
+          <li><strong>Keep it to 5 minutes.</strong> A short check-in you do every day beats a long one you do once. Try this <a href="/acatability/guides/five-minute-check-in/">5-minute daily check-in</a>.</li>
+          <li><strong>Do it alongside a friend.</strong> You don't share what you wrote, only that you wrote it. Here's <a href="/acatability/guides/habit-with-a-friend/">how to keep a daily habit with a friend</a>.</li>
+        </ul>""",
+      "When you check in on Acatability, tap \"Want a prompt?\" and the cat asks you a question like the ones above. Don't like it? Tap \"Another one\". Your journal stays private. Friends in your pact only see that you showed up.",
+      published="2026-12-02")
+
+guide("apps-for-habits-with-friends", "Best apps to keep habits with friends (2026)",
+      "An honest look at 6 iPhone apps for keeping habits with friends: Acatability, Pactly, Backd, CoThrive, HabitShare and Habitica. What friends can see, group size and UK prices.",
+      "Apps for habits with friends", """
+        <p>Doing a habit with friends works because someone notices when you show up. Lots of apps now do this. They work in very different ways, though. Some are about streaks and leaderboards, some want proof, and some just let friends see that you checked in.</p>
+        <p><strong>A note first: we make Acatability.</strong> We've tried to be fair. Everything about the other apps comes from their own UK App Store pages in December 2026. Prices are UK prices and can change, so check before you subscribe.</p>
+        <h2>Quick picks</h2>
+        <ul>
+          <li><strong>Mental-health habits with a few close friends:</strong> Acatability.</li>
+          <li><strong>Streaks, duels and leaderboards:</strong> Pactly.</li>
+          <li><strong>A friend who checks your proof:</strong> Backd.</li>
+          <li><strong>Groups, challenges and a social feed:</strong> CoThrive.</li>
+          <li><strong>Free and simple:</strong> HabitShare.</li>
+          <li><strong>Turning habits into a game:</strong> Habitica.</li>
+        </ul>
+        <h2>What to look for</h2>
+        <ul>
+          <li><strong>What friends can see.</strong> Just that you showed up, or your whole log?</li>
+          <li><strong>Group size.</strong> One buddy, a small group, or anyone?</li>
+          <li><strong>Who pays.</strong> Does every friend need a subscription, or just one of you?</li>
+          <li><strong>The mood.</strong> Competitive, strict or gentle. Pick the one your friends will actually enjoy.</li>
+        </ul>
+        <h2>1. Acatability</h2>
+        <p><strong>What it is:</strong> a daily check-in for your mind that you keep with friends. Each day you write a private journal entry, a few things you're grateful for, and your journalling or meditation minutes. A cat cheers every day you show up.</p>
+        <p><strong>Friends:</strong> you and up to 4 friends make a pact. They see that you checked in, and only what you choose to share. You can send a paw or a gentle nudge.</p>
+        <p><strong>Price:</strong> free on your own, for good. A pact is £4.99 a month or £34.99 a year, and friends join free. There's a 14-day free trial the first time you subscribe, and a one-off £40 Founding Pact until 31 December 2026.</p>
+        <p><strong>Good for:</strong> small daily self-care habits with close friends, where the details stay private.</p>
+        <p><strong>Maybe not for:</strong> tracking lots of habits like gym, water and steps. It's built around one daily check-in. iPhone and iPad only.</p>
+        <h2>2. Pactly</h2>
+        <p><strong>What it is:</strong> a social habit tracker built around pacts with friends, with streaks, challenges and leaderboards.</p>
+        <p><strong>Friends:</strong> pacts with friends, 1-on-1 accountability duels, nudges and likes. Up to 10 members per pact on Pro. Pacts can be private or public.</p>
+        <p><strong>Price:</strong> its App Store page says it needs a Pactly Pro subscription: £29.99 a year or £1.99 a week.</p>
+        <p><strong>Good for:</strong> friends who like a bit of competition, for any kind of habit.</p>
+        <p><strong>Maybe not for:</strong> anyone who finds leaderboards stressful. iPhone only.</p>
+        <h2>3. Backd</h2>
+        <p><strong>What it is:</strong> goal tracking where a buddy you choose checks your proof before it counts. Proof can be a photo, a note, Apple Health data or your location.</p>
+        <p><strong>Friends:</strong> a private circle with your buddy, plus group goals with a small group. Its page says there are no public profiles, feeds or leaderboards.</p>
+        <p><strong>Price:</strong> works without a subscription. Premium is £3.99 a month or £29.99 a year.</p>
+        <p><strong>Good for:</strong> habits you can prove, like workouts or study sessions, with a buddy who'll hold you to it.</p>
+        <p><strong>Maybe not for:</strong> private things like journalling, where showing proof feels wrong. iPhone only.</p>
+        <h2>4. CoThrive</h2>
+        <p><strong>What it is:</strong> a habit tracker built around accountability, with habit groups, check-ins and streaks. It also has private journalling for solo use.</p>
+        <p><strong>Friends:</strong> habit groups and feeds, a social tab to follow friends, leaderboards, challenges and nudges. Friends can also hide a surprise for your goal.</p>
+        <p><strong>Price:</strong> free to download. Pro is £8.99 a month, £59.99 a year or £2.99 a week.</p>
+        <p><strong>Good for:</strong> people who want lots of social features in one place.</p>
+        <p><strong>Maybe not for:</strong> anyone who wants something quiet and simple. iPhone only.</p>
+        <h2>5. HabitShare</h2>
+        <p><strong>What it is:</strong> a simple habit tracker where you share chosen habits with friends.</p>
+        <p><strong>Friends:</strong> you pick which habits each friend can see, and can keep any habit fully private. Friends can send a GIF, like a high five.</p>
+        <p><strong>Price:</strong> free, with no in-app purchases listed.</p>
+        <p><strong>Good for:</strong> a free, no-fuss way to share a few habits.</p>
+        <p><strong>Maybe not for:</strong> anyone who wants new features. Its App Store page lists the last update in January 2023.</p>
+        <h2>6. Habitica</h2>
+        <p><strong>What it is:</strong> a to-do and habit app that turns your life into a role-playing game. Finishing real tasks earns gold, experience and items.</p>
+        <p><strong>Friends:</strong> join a party with friends and fight bosses together. There are also guilds and shared challenges. Your tasks stay private.</p>
+        <p><strong>Price:</strong> free, with an optional subscription from £4.99 a month or £45.99 a year.</p>
+        <p><strong>Good for:</strong> friends who love games, and anyone with a long to-do list.</p>
+        <p><strong>Maybe not for:</strong> people who want something calm. There's a lot going on.</p>
+        <h2>Rather go solo?</h2>
+        <p>If you don't want friends involved yet, Finch is a popular pick. It's mostly a solo self-care app: you do small self-care tasks and a virtual pet grows. It's free, with an optional Finch Plus subscription.</p>
+        <h2>How to choose</h2>
+        <p>Ask your friends three things before you pick:</p>
+        <ol>
+          <li>Do we want to compete, or cheer each other on?</li>
+          <li>What should we see: everything, or just "they showed up"?</li>
+          <li>Will everyone pay, or would we rather one person does?</li>
+        </ol>
+        <p>Then try one together for a week. Whatever you pick, keep the habit tiny. Here's <a href="/acatability/guides/habit-with-a-friend/">how to keep a daily habit with a friend</a>.</p>""",
+      "Acatability is free on your own. To bring friends in, one pact plan covers you and up to 4 friends, and they join free. Each day you check in privately, your pact sees that you showed up, and a cat cheers you on.",
+      published="2026-12-02")
+
+cards = "\n".join(f"""          <a class="card guide-card" href="/acatability/guides/{s}/">{spark()}<h2 class="h3">{esc(t)}</h2><p class="muted">{READ_MIN[s]} min read</p></a>""" for s, t, _ in GUIDES)
 guides_body = f"""
     <div class="wrap">
       <p class="crumbs"><a href="/acatability/">Home</a> · Guides</p>
@@ -728,7 +896,7 @@ guides_body = f"""
     </section>"""
 write("acatability/guides/index.html", page(
     "/acatability/guides/", "Guides: small daily habits for your mind | Acatability",
-    "Short guides on keeping a daily habit with a friend, a 5-minute check-in for your mind, and what to write in a gratitude journal on a hard day.",
+    "Short guides for small daily habits: self-care journal prompts, the best apps to keep habits with friends, a 5-minute check-in for your mind and gratitude on hard days.",
     guides_body, ld=[crumbs_ld([("/acatability/", "Acatability"), ("/acatability/guides/", "Guides")]),
                      {"@type": "CollectionPage", "name": "Acatability guides", "url": f"{BASE}/acatability/guides/",
                       "hasPart": [{"@type": "Article", "headline": t, "url": f"{BASE}/acatability/guides/{s}/"} for s, t, _ in GUIDES]}],
