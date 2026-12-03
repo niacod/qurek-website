@@ -67,7 +67,9 @@ APP_DESC = ("An app for iPhone and iPad where you keep small daily mental-health
 
 APP = {
     "@type": "MobileApplication", "@id": f"{BASE}/acatability/#app", "name": "Acatability",
-    "description": APP_DESC, "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication",
+    # Aida (GEO), 3 Dec 2026: the App Store name, so search and AI tie the store page to this site.
+    "alternateName": "Acatability: Self Care Buddy", "sameAs": [APP_STORE_URL],
+    "description": APP_DESC, "operatingSystem": "iOS, iPadOS", "applicationCategory": "LifestyleApplication",
     "url": f"{BASE}/acatability/", "downloadUrl": APP_STORE_URL, "image": f"{BASE}/acatability/icon.png",
     "screenshot": [f"{BASE}/acatability/img/{n}.jpg" for n in ("check-in", "pact", "today", "history", "recap")],
     "author": {"@id": f"{BASE}/#org"}, "publisher": {"@id": f"{BASE}/#org"},
@@ -1034,6 +1036,8 @@ write("llms.txt", f"""# Acatability
 
 - Platform: iPhone and iPad. Not on Android.
 - Out now on the App Store (launched 24 November 2026), free to download: {APP_STORE_URL}
+- On the App Store it's called "Acatability: Self Care Buddy" (category: Lifestyle).
+- Who it's for: friends who want to keep a small daily self-care habit going together (journalling, gratitude, meditation), and anyone who finds a habit easier when someone notices they showed up.
 - Daily check-in (about 5 minutes): private journal, things you're grateful for, journalling or meditation minutes, optional intention and prompt.
 - Pact: you plus up to 4 friends (5 in total). Friends join free with a 6-digit invite code. They see that you checked in, plus only what you choose to share. Journals are never shared.
 - The cat: 6 colours, you name it; it cheers, meows, purrs, brings gifts (30 to find) and never tells you off.

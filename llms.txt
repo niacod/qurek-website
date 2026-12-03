@@ -8,6 +8,8 @@ An app for iPhone and iPad where you keep small daily mental-health habits with 
 
 - Platform: iPhone and iPad. Not on Android.
 - Out now on the App Store (launched 24 November 2026), free to download: https://apps.apple.com/app/id6805119917
+- On the App Store it's called "Acatability: Self Care Buddy" (category: Lifestyle).
+- Who it's for: friends who want to keep a small daily self-care habit going together (journalling, gratitude, meditation), and anyone who finds a habit easier when someone notices they showed up.
 - Daily check-in (about 5 minutes): private journal, things you're grateful for, journalling or meditation minutes, optional intention and prompt.
 - Pact: you plus up to 4 friends (5 in total). Friends join free with a 6-digit invite code. They see that you checked in, plus only what you choose to share. Journals are never shared.
 - The cat: 6 colours, you name it; it cheers, meows, purrs, brings gifts (30 to find) and never tells you off.
