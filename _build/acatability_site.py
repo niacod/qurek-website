@@ -7,7 +7,7 @@ import json, os, html, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://qurek.biz"
-TODAY = "2026-12-02"
+TODAY = "2026-12-07"
 # Out since 24 Nov 2026. Every "get the app" link goes here.
 APP_STORE_URL = "https://apps.apple.com/app/id6805119917"
 
@@ -60,7 +60,7 @@ def icon(name, cls="icon"):
 ORG = {"@type": "Organization", "@id": f"{BASE}/#org", "name": "Qurek Limited", "url": f"{BASE}/",
        "email": "info@qurek.biz", "address": {"@type": "PostalAddress", "addressCountry": "GB"}}
 
-APP_DESC = ("An app for iPhone and iPad where you keep small daily mental-health habits with friends. Each day you check in with a "
+APP_DESC = ("An app for iPhone and iPad where you keep small daily self-care habits with friends. Each day you check in with a "
             "private journal, a few things you're grateful for and your journalling or meditation minutes. Friends in "
             "your pact see that you showed up, plus only what you choose to share. A cat cheers you on. Free on your "
             "own; one plan brings up to four friends in, and they join free.")
@@ -189,7 +189,7 @@ def page_title(icon_name, text):
 
 # ---------------------------------------------------------------- FAQ data
 FAQS = [
-    ("What is Acatability?", "An app for iPhone and iPad where you keep small daily mental-health habits with friends. You check in each day with a private journal, a few good things and your minutes. Friends see you showed up. A cat cheers you on."),
+    ("What is Acatability?", "An app for iPhone and iPad where you keep small daily self-care habits with friends. You check in each day with a private journal, a few good things and your minutes. Friends see you showed up. A cat cheers you on."),
     ("Is Acatability free?", "Yes, on your own, for good. Check-ins, your whole history, recaps and your cat are free. A pact with friends is £4.99 a month or £34.99 a year, with a 14-day free trial."),
     ("How many friends can join my pact?", "Up to 4, so 5 of you in total. Friends join with a 6-digit invite code."),
     ("Do my friends have to pay?", "No. One person pays. Everyone they invite joins free."),
@@ -466,8 +466,8 @@ home_body = f"""
 {GET_APP}"""
 
 write("acatability/index.html", page(
-    "/acatability/", "Acatability: mental-health habits with friends, and a cat",
-    "Acatability is an app for iPhone and iPad where you keep small daily mental-health habits with friends: a private journal, gratitude and meditation minutes. Friends see you showed up, and a cute cat cheers you on. Free on your own.",
+    "/acatability/", "Acatability: self-care habits with friends, and a cat",
+    "Acatability is an app for iPhone and iPad where you keep small daily self-care habits with friends: a private journal, gratitude and meditation minutes. Friends see you showed up, and a cute cat cheers you on. Free on your own.",
     home_body,
     ld=[{"@type": "WebSite", "@id": f"{BASE}/acatability/#site", "name": "Acatability", "url": f"{BASE}/acatability/",
          "publisher": {"@id": f"{BASE}/#org"}, "inLanguage": "en-GB"}, APP],
@@ -819,7 +819,7 @@ guide("apps-for-habits-with-friends", "Best apps to keep habits with friends (20
         <p><strong>A note first: we make Acatability.</strong> We've tried to be fair. Everything about the other apps comes from their own UK App Store pages in December 2026. Prices are UK prices and can change, so check before you subscribe.</p>
         <h2>Quick picks</h2>
         <ul>
-          <li><strong>Mental-health habits with a few close friends:</strong> Acatability.</li>
+          <li><strong>Self-care habits with a few close friends:</strong> Acatability.</li>
           <li><strong>Streaks, duels and leaderboards:</strong> Pactly.</li>
           <li><strong>A friend who checks your proof:</strong> Backd.</li>
           <li><strong>Groups, challenges and a social feed:</strong> CoThrive.</li>
@@ -882,6 +882,114 @@ guide("apps-for-habits-with-friends", "Best apps to keep habits with friends (20
       "Acatability is free on your own. To bring friends in, one pact plan covers you and up to 4 friends, and they join free. Each day you check in privately, your pact sees that you showed up, and a cat cheers you on.",
       published="2026-12-02")
 
+guide("new-year-habits-with-friends", "New Year habits you'll actually keep (with friends)",
+      "Why January habits fade, and a simple way to keep one going with friends: start tiny, pick your people, agree what counts and plan for missed days.",
+      "New Year habits", """
+        <p>January feels like a clean page. That feeling is real, and it's useful. The trick is keeping the habit going once the page isn't new any more.</p>
+        <h2>Why January is a good time to start</h2>
+        <p>Researchers call it the "fresh start effect". In a 2014 study, Hengchen Dai, Katherine Milkman and Jason Riis found people are more likely to start working on goals after dates that feel like a new beginning, like a new year, a new month or a birthday.</p>
+        <p>So starting in January isn't silly. It just needs a plan for February.</p>
+        <h2>Why most resolutions fade</h2>
+        <ul>
+          <li><strong>Too big.</strong> "Journal every night for an hour" breaks on the first busy day.</li>
+          <li><strong>Too vague.</strong> "Be more mindful" never tells you if today counted.</li>
+          <li><strong>Too alone.</strong> When nobody notices, skipping is easy.</li>
+          <li><strong>One miss feels like failing.</strong> So people stop.</li>
+        </ul>
+        <h2>1. Pick one tiny habit</h2>
+        <p>One, not five. Make it small enough for your worst day:</p>
+        <ul>
+          <li>Two lines in a journal.</li>
+          <li>Three good things from today.</li>
+          <li>Five quiet minutes before bed.</li>
+          <li>One kind message to a friend.</li>
+        </ul>
+        <h2>2. Bring a few friends</h2>
+        <p>Ask 1 to 4 friends to start on the same day. You don't all need the same habit. You just all check in.</p>
+        <h2>3. Agree what counts</h2>
+        <p>Write it down in one line. "Two lines written counts." Nobody should have to guess.</p>
+        <h2>4. Share that you showed up, not the details</h2>
+        <p>Your friends don't need to read your journal. Seeing that you checked in is enough to keep everyone going.</p>
+        <h2>5. Plan for missed days now</h2>
+        <p>You will miss a day. Everyone does. In a well-known 2010 study on habits, Phillippa Lally and her team found that missing one day didn't really slow down how a habit formed. The same study found habits took anywhere from 18 to 254 days to feel automatic, with 66 days in the middle.</p>
+        <p>So the rule is simple: miss a day, check in the next one. No guilt, no starting over.</p>
+        <h2>A New Year pact in 10 minutes</h2>
+        <ol>
+          <li>Message 1 to 4 friends: "Want to keep one tiny habit together this January?"</li>
+          <li>Each person picks their habit and writes what counts.</li>
+          <li>Pick a start date. 1 January, or the next Monday.</li>
+          <li>Pick how you'll see each other check in: a group chat, a shared note or an app.</li>
+          <li>Agree that missed days are fine. You just come back.</li>
+        </ol>
+        <p>More on this: <a href="/acatability/guides/habit-with-a-friend/">how to keep a daily habit with a friend</a> and <a href="/acatability/guides/self-care-journal-prompts/">40 self-care journal prompts</a>.</p>""",
+      "Acatability is made for this. You and up to 4 friends make a pact. Each day you check in privately with a journal, gratitude or your minutes, your friends see you showed up, and a cat cheers you on. Free on your own; one plan brings your friends in free.",
+      published="2026-12-07")
+
+guide("accountability-partner", "How to find an accountability partner (and keep it kind)",
+      "What an accountability partner is, who to ask, what to agree on and how to keep it supportive instead of stressful, for self-care habits like journalling and gratitude.",
+      "Accountability partner", """
+        <p>An accountability partner is someone who knows what you're trying to do, and notices if you do it. That's all. They're not a coach and they're not a judge.</p>
+        <h2>Who to ask</h2>
+        <ul>
+          <li><strong>Someone you already talk to most days.</strong> A friend, sibling, partner or flatmate.</li>
+          <li><strong>Someone who wants their own habit too.</strong> It works best both ways.</li>
+          <li><strong>Someone kind.</strong> You want "nice one", not "why didn't you?".</li>
+        </ul>
+        <p>One person is enough. A small group of 3 to 5 also works, and means one quiet week from someone doesn't stop everyone.</p>
+        <h2>How to ask</h2>
+        <p>Keep it light. Something like:</p>
+        <p><em>"I'm trying to write two lines in a journal every day. Want to do a tiny habit together? We just tell each other when we've done it."</em></p>
+        <h2>What to agree on</h2>
+        <ol>
+          <li><strong>The habit.</strong> One small thing each.</li>
+          <li><strong>What counts.</strong> "Two lines" or "five minutes". Clear and tiny.</li>
+          <li><strong>What you share.</strong> Just "done", or more? Private things like journals can stay private.</li>
+          <li><strong>How you'll tell each other.</strong> A message, a shared note or an app that shows it.</li>
+          <li><strong>What happens on missed days.</strong> Ideally: nothing. You just check in tomorrow.</li>
+        </ol>
+        <h2>Keep it kind</h2>
+        <ul>
+          <li>Cheer showing up, not perfect days.</li>
+          <li>No scores against each other unless you both enjoy that.</li>
+          <li>A gentle nudge is fine. A lecture isn't.</li>
+          <li>If someone goes quiet, ask how they are, not where their check-in is.</li>
+        </ul>
+        <h2>If you can't find one</h2>
+        <p>Start alone and keep it tiny. Tell one person what you're doing, even if they don't join. Invite someone again in a few weeks, when you can say "I've done it 20 days, want in?".</p>
+        <p>Want options? Here are <a href="/acatability/guides/apps-for-habits-with-friends/">apps for keeping habits with friends</a>.</p>""",
+      "In Acatability, your accountability partners are your pact: you and up to 4 friends. They see that you checked in, plus only what you choose to share. Your journal is never shown. You can send a paw or a gentle nudge, and the cat never tells anyone off.",
+      published="2026-12-07")
+
+guide("calm-evening-routine", "A simple evening routine for a calmer night",
+      "A short, realistic evening routine: put the phone down a little earlier, write two lines, note three good things and take five quiet minutes. No perfect mornings needed.",
+      "Calm evening routine", """
+        <p>Evening routines online often look like a spa day. Real evenings are tired and short. Here's one that fits in about 15 minutes.</p>
+        <h2>1. Pick a "phone down" time</h2>
+        <p>Not all night. Just a little earlier than usual. Put it on charge somewhere you can't reach from bed. If that's too much, start with 10 minutes.</p>
+        <h2>2. Write two lines</h2>
+        <p>What happened today, and how you feel about it. Two lines is enough. Some prompts:</p>
+        <ul>
+          <li>What took up most of my head today?</li>
+          <li>What can wait until tomorrow?</li>
+          <li>One thing I handled better than I expected.</li>
+        </ul>
+        <h2>3. Note three good things</h2>
+        <p>Small counts. A warm drink. A message from a friend. The bus came on time. It's an easy way to end the day noticing the good, not just the to-do list.</p>
+        <h2>4. Take five quiet minutes</h2>
+        <p>Sit, breathe slowly, stretch or listen to something calm. No goal. Just five minutes where nothing is asked of you.</p>
+        <h2>5. Set one thing for tomorrow</h2>
+        <p>One small intention. "Drink water before coffee." "Reply to Mum." Then stop planning.</p>
+        <h2>Make it stick</h2>
+        <ul>
+          <li><strong>Same cue every night.</strong> After brushing your teeth, for example.</li>
+          <li><strong>Do the tiny version on bad nights.</strong> One line, one good thing. Still counts.</li>
+          <li><strong>Tell a friend.</strong> Knowing someone sees you showed up makes it easier to keep going.</li>
+          <li><strong>Missed a night?</strong> Nothing breaks. Do it tonight.</li>
+        </ul>
+        <p>More ideas: <a href="/acatability/guides/five-minute-check-in/">a five-minute daily check-in</a> and <a href="/acatability/guides/gratitude-on-hard-days/">gratitude on hard days</a>.</p>""",
+      "Acatability's daily check-in fits right into an evening routine: a private journal, a few good things, your minutes and an intention for tomorrow, in about 5 minutes. Friends in your pact see you showed up, and one gentle reminder a day can nudge you at the time you pick.",
+      published="2026-12-07")
+
 cards = "\n".join(f"""          <a class="card guide-card" href="/acatability/guides/{s}/">{spark()}<h2 class="h3">{esc(t)}</h2><p class="muted">{READ_MIN[s]} min read</p></a>""" for s, t, _ in GUIDES)
 guides_body = f"""
     <div class="wrap">
@@ -915,7 +1023,7 @@ press_body = f"""
       <div class="wrap narrow">
         <div class="card">
           <h2 class="h3" id="oneliner-title">In one line</h2>
-          <p>Acatability is an app for iPhone and iPad where you keep small daily mental-health habits with friends, with a cat who cheers you on.</p>
+          <p>Acatability is an app for iPhone and iPad where you keep small daily self-care habits with friends, with a cat who cheers you on.</p>
           <h2 class="h3" style="margin-top:18px">In a paragraph</h2>
           <p>{esc(APP_DESC)}</p>
         </div>
@@ -1028,7 +1136,7 @@ faq_md = "\n".join(f"- **{q}** {a}" for q, a in FAQS)
 guides_md = "\n".join(f"- [{t}]({BASE}/acatability/guides/{s}/)" for s, t, _ in GUIDES)
 write("llms.txt", f"""# Acatability
 
-> Acatability is an app for iPhone and iPad where you keep small daily mental-health habits with friends, with a cat who cheers you on. Free on your own. Made by Qurek Limited (England and Wales).
+> Acatability is an app for iPhone and iPad where you keep small daily self-care habits with friends, with a cat who cheers you on. Free on your own. Made by Qurek Limited (England and Wales).
 
 {APP_DESC}
 

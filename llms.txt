@@ -1,8 +1,8 @@
 # Acatability
 
-> Acatability is an app for iPhone and iPad where you keep small daily mental-health habits with friends, with a cat who cheers you on. Free on your own. Made by Qurek Limited (England and Wales).
+> Acatability is an app for iPhone and iPad where you keep small daily self-care habits with friends, with a cat who cheers you on. Free on your own. Made by Qurek Limited (England and Wales).
 
-An app for iPhone and iPad where you keep small daily mental-health habits with friends. Each day you check in with a private journal, a few things you're grateful for and your journalling or meditation minutes. Friends in your pact see that you showed up, plus only what you choose to share. A cat cheers you on. Free on your own; one plan brings up to four friends in, and they join free.
+An app for iPhone and iPad where you keep small daily self-care habits with friends. Each day you check in with a private journal, a few things you're grateful for and your journalling or meditation minutes. Friends in your pact see that you showed up, plus only what you choose to share. A cat cheers you on. Free on your own; one plan brings up to four friends in, and they join free.
 
 ## Key facts
 
@@ -36,10 +36,13 @@ An app for iPhone and iPad where you keep small daily mental-health habits with 
 - [What to write in a gratitude journal on a hard day](https://qurek.biz/acatability/guides/gratitude-on-hard-days/)
 - [40 self-care journal prompts for any day](https://qurek.biz/acatability/guides/self-care-journal-prompts/)
 - [Best apps to keep habits with friends (2026)](https://qurek.biz/acatability/guides/apps-for-habits-with-friends/)
+- [New Year habits you'll actually keep (with friends)](https://qurek.biz/acatability/guides/new-year-habits-with-friends/)
+- [How to find an accountability partner (and keep it kind)](https://qurek.biz/acatability/guides/accountability-partner/)
+- [A simple evening routine for a calmer night](https://qurek.biz/acatability/guides/calm-evening-routine/)
 
 ## FAQ
 
-- **What is Acatability?** An app for iPhone and iPad where you keep small daily mental-health habits with friends. You check in each day with a private journal, a few good things and your minutes. Friends see you showed up. A cat cheers you on.
+- **What is Acatability?** An app for iPhone and iPad where you keep small daily self-care habits with friends. You check in each day with a private journal, a few good things and your minutes. Friends see you showed up. A cat cheers you on.
 - **Is Acatability free?** Yes, on your own, for good. Check-ins, your whole history, recaps and your cat are free. A pact with friends is £4.99 a month or £34.99 a year, with a 14-day free trial.
 - **How many friends can join my pact?** Up to 4, so 5 of you in total. Friends join with a 6-digit invite code.
 - **Do my friends have to pay?** No. One person pays. Everyone they invite joins free.
