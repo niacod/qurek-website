@@ -463,11 +463,11 @@
           </div>
         </div>
         <p class="text-[15px] text-[#FBF8F6]/85 leading-[1.7] max-w-[38ch]">
-          First, we send a free preview of your studio app. Love it? £0 upfront. You only start paying on launch day.
+          First, we send a free preview of your studio app. Love it? <span data-zero>£0</span> upfront. You only start paying on launch day.
         </p>
         <div class="space-y-2 text-xs text-[#F4D3D7]/95 leading-relaxed pt-3 border-t border-[#F4D3D7]/20 max-w-[40ch]">
           <p>Founding launch in ~3 weeks (Web) or ~4 to 5 weeks (iOS &amp; Android).</p>
-          <p>£0 upfront (card on file to hold your spot). Billing starts on launch day. 3-month minimum after launch, £0 owed if not live in 60 days.</p>
+          <p><span data-zero>£0</span> upfront (card on file to hold your spot). Billing starts on launch day. 3-month minimum after launch, <span data-zero>£0</span> owed if not live in 60 days.</p>
           <p>You own your store accounts, Stripe, members, and videos. <a href="/terms/" class="underline underline-offset-4 hover:text-[#FBF8F6]">Plain-English terms</a>.</p>
         </div>
       </div>
@@ -783,6 +783,7 @@
       document.getElementById('price-app').textContent = `${p.sym}${p.app}`;
       document.getElementById('std-app').textContent = `${p.sym}${p.appStd}`;
       document.getElementById('prepay-app').textContent = `Founding rate · ${p.sym}0 upfront`;
+      document.querySelectorAll('[data-zero]').forEach(el => { el.textContent = `${p.sym}0`; });
 
       document.getElementById('apple-note').textContent = `+ Store accounts (paid by you): Apple (${p.apple}) & Google (${p.google}), paid directly so you own your listings.`;
       document.getElementById('founder-alt-price').textContent = p.altPrice;
