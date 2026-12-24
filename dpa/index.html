@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Processing Addendum (UK GDPR) | Qurek Limited</title>
+  <meta name="description" content="UK GDPR Data Processing Addendum between Qurek Limited (Processor) and Studio clients (Controller)." />
+  <link rel="canonical" href="https://qurek.biz/dpa/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23133D2E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F4D3D7' font-family='sans-serif' font-size='34' font-weight='600'%3EQ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #FBF8F6;
+      color: #11241D;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display { font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.02em; }
+    .font-mono-spec { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <header class="bg-[#133D2E] text-[#FBF8F6]">
+    <div class="max-w-[920px] mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="font-display text-lg font-semibold">Qurek</a>
+      <div class="flex items-center gap-6 text-xs text-[#FBF8F6]/85">
+        <a href="/terms/" class="py-2 hover:text-[#F4D3D7]">Founding Terms</a>
+        <a href="/" class="py-2 hover:text-[#F4D3D7]">Back to Qurek</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[920px] mx-auto px-6 py-12 sm:py-16 space-y-10">
+    <div class="space-y-3 border-b border-[#E3D7DA] pb-8">
+      <p class="font-mono-spec text-xs text-[#A6354C]">Version 1.0 · Effective 24 December 2026</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#11241D]">Data Processing Addendum (UK GDPR)</h1>
+      <p class="text-sm text-[#43564F] leading-relaxed max-w-[66ch]">
+        This Data Processing Addendum ("DPA") forms part of the <a href="/terms/" class="underline text-[#133D2E]">Founding Studio Agreement</a> between <strong>Qurek Limited</strong> (company no. 17352866, "Processor") and the Studio ("Controller"), in compliance with Article 28 of the UK GDPR and the Data Protection Act 2018.
+      </p>
+    </div>
+
+    <div class="space-y-8 text-sm text-[#43564F] leading-[1.75]">
+      <section class="space-y-2.5">
+        <h2 class="font-display text-xl font-medium text-[#11241D]">1. Roles &amp; processing details</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Subject matter &amp; purpose:</strong> Hosting and operating the Studio's branded web and mobile membership app.</li>
+          <li><strong>Categories of data subjects:</strong> The Studio's paying and trial members, plus Studio admin staff.</li>
+          <li><strong>Categories of personal data:</strong> Name, email address, login tokens, subscription status (via Stripe), class progress, favourites, and push notification device tokens. Qurek does not intentionally collect medical records or payment card numbers (Stripe handles card data directly).</li>
+          <li><strong>Duration:</strong> For the term of the Founding Studio Agreement plus a 30-day export window upon termination.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="font-display text-xl font-medium text-[#11241D]">2. Qurek's processor commitments</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Process Studio member personal data only on documented instructions from the Studio (as needed to run the app).</li>
+          <li>Ensure personnel with access to personal data are bound by strict confidentiality obligations.</li>
+          <li>Maintain appropriate technical security: HTTPS encryption in transit, row-level tenant isolation, hashed authentication, and role-based admin access.</li>
+          <li>Notify the Studio without undue delay (and within 48 hours of confirmation) upon becoming aware of a personal data breach affecting Studio members.</li>
+          <li>Assist the Studio reasonably with member data access, deletion, or export requests under UK GDPR.</li>
+          <li>On termination, provide a member CSV export and delete Studio personal data from active systems within 30 days (unless retention is required by UK law).</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="font-display text-xl font-medium text-[#11241D]">3. Authorised sub-processors</h2>
+        <p>The Studio grants general authorisation for Qurek to use the following core infrastructure sub-processors. Qurek will give at least 14 days' email notice before adding a new sub-processor.</p>
+        <div class="overflow-x-auto rounded-[10px] border border-[#E3D7DA] bg-[#FFFFFF]">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#F6EEF0] text-[#11241D]">
+              <tr>
+                <th class="p-3 font-semibold">Sub-processor</th>
+                <th class="p-3 font-semibold">Purpose</th>
+                <th class="p-3 font-semibold">Region / Safeguards</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#EBE1E3]">
+              <tr>
+                <td class="p-3 font-medium text-[#11241D]">Supabase Inc.</td>
+                <td class="p-3">Database &amp; member authentication</td>
+                <td class="p-3">EU/UK region hosting + UK IDTA / SCCs</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[#11241D]">Stripe Payments UK / Stripe Inc.</td>
+                <td class="p-3">Membership billing &amp; checkout</td>
+                <td class="p-3">UK/EEA &amp; US (UK Extension / SCCs)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[#11241D]">BunnyWay d.o.o. (Bunny.net) or Cloudflare Inc.</td>
+                <td class="p-3">Video streaming CDN &amp; media storage</td>
+                <td class="p-3">EU/Global CDN (GDPR compliant / SCCs)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[#11241D]">Resend Inc.</td>
+                <td class="p-3">Transactional login &amp; onboarding emails</td>
+                <td class="p-3">EU/US (SCCs)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="font-display text-xl font-medium text-[#11241D]">4. Contact</h2>
+        <p>
+          For any data protection question or member deletion request, email Qurek Limited at <a href="mailto:info@qurek.biz" class="underline font-mono-spec text-[#133D2E]">info@qurek.biz</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#E3D7DA] py-8 text-xs text-[#43564F]">
+    <div class="max-w-[920px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+      <span>Qurek Limited (Company no. 17352866, England &amp; Wales)</span>
+      <div class="flex items-center gap-5">
+        <a href="/terms/" class="py-2 hover:text-[#133D2E]">Founding Terms</a>
+        <a href="/privacy/" class="py-2 hover:text-[#133D2E]">Privacy</a>
+        <a href="mailto:info@qurek.biz" class="py-2 font-mono-spec hover:text-[#133D2E]">info@qurek.biz</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Qurek | 5-Minute Studio Kickoff</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23133D2E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F4D3D7' font-family='sans-serif' font-size='34' font-weight='600'%3EQ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #FBF8F6;
+      color: #11241D;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display { font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.02em; }
+    .font-mono-spec { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <header class="bg-[#133D2E] text-[#FBF8F6]">
+    <div class="max-w-[960px] mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="font-display text-lg font-semibold py-2">Qurek</a>
+      <span class="font-mono-spec text-xs text-[#F4D3D7]">Founding Studio Kickoff</span>
+    </div>
+  </header>
+
+  <main class="max-w-[960px] mx-auto px-6 py-12 sm:py-16 space-y-8">
+    <div class="space-y-3 max-w-[60ch]">
+      <p class="font-mono-spec text-xs text-[#A6354C]">Spot reserved</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#11241D]">
+        Welcome to Qurek. Let's set up your studio.
+      </h1>
+      <p class="text-sm text-[#43564F] leading-relaxed">
+        Thank you for joining our founding cohort. Fill in this 5-minute kickoff form so I can start configuring your app right away. I will also email you a short personal welcome video today.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <form id="kickoff-form" onsubmit="submitKickoff(event)" class="bg-[#FFFFFF] border border-[#E3D7DA] rounded-[14px] p-6 sm:p-8 space-y-5">
+          <div>
+            <label for="k-email" class="block text-xs font-medium text-[#43564F] mb-1">Email used at Stripe checkout *</label>
+            <input id="k-email" name="email" type="email" required placeholder="anna@studioflow.co.uk" class="w-full h-11 px-3.5 rounded-[8px] bg-[#FBF8F6] border border-[#DDD1D4] placeholder:text-[#43564F]/65 focus:outline-none focus:ring-2 focus:ring-[#133D2E]/25 focus:border-[#133D2E] text-base sm:text-sm" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="k-studio" class="block text-xs font-medium text-[#43564F] mb-1">App / studio display name *</label>
+              <input id="k-studio" name="studio_name" type="text" required placeholder="Studio Flow Pilates" class="w-full h-11 px-3.5 rounded-[8px] bg-[#FBF8F6] border border-[#DDD1D4] placeholder:text-[#43564F]/65 focus:outline-none focus:ring-2 focus:ring-[#133D2E]/25 focus:border-[#133D2E] text-base sm:text-sm" />
+            </div>
+            <div>
+              <label for="k-theme" class="block text-xs font-medium text-[#43564F] mb-1">Preferred app mood</label>
+              <div class="relative">
+                <select id="k-theme" name="theme_mood" class="appearance-none w-full h-11 pl-3.5 pr-9 rounded-[8px] bg-[#FBF8F6] border border-[#DDD1D4] focus:outline-none focus:ring-2 focus:ring-[#133D2E]/25 focus:border-[#133D2E] text-base sm:text-sm">
+                  <option value="Light & airy">Light &amp; airy</option>
+                  <option value="Dark & editorial">Dark &amp; editorial</option>
+                  <option value="Both (match member phone)">Both (match member phone)</option>
+                </select>
+                <svg class="pointer-events-none w-4 h-4 text-[#43564F] absolute right-3 top-1/2 -translate-y-1/2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="k-brand" class="block text-xs font-medium text-[#43564F] mb-1">Website or Instagram link (so we match your logo &amp; colours) *</label>
+            <input id="k-brand" name="brand_link" type="text" required placeholder="https://instagram.com/studioflow" class="w-full h-11 px-3.5 rounded-[8px] bg-[#FBF8F6] border border-[#DDD1D4] placeholder:text-[#43564F]/65 focus:outline-none focus:ring-2 focus:ring-[#133D2E]/25 focus:border-[#133D2E] text-base sm:text-sm" />
+          </div>
+
+          <div>
+            <label for="k-videos" class="block text-xs font-medium text-[#43564F] mb-1">Video folder link (Google Drive, Dropbox, Vimeo, or "will share on call")</label>
+            <input id="k-videos" name="video_folder" type="text" placeholder="https://drive.google.com/..." class="w-full h-11 px-3.5 rounded-[8px] bg-[#FBF8F6] border border-[#DDD1D4] placeholder:text-[#43564F]/65 focus:outline-none focus:ring-2 focus:ring-[#133D2E]/25 focus:border-[#133D2E] text-base sm:text-sm" />
+          </div>
+
+          <div>
+            <label for="k-entity" class="block text-xs font-medium text-[#43564F] mb-1">Business setup (helps us send the right Apple Developer guide)</label>
+            <div class="relative">
+              <select id="k-entity" name="entity_type" onchange="toggleAppleHint(this.value)" class="appearance-none w-full h-11 pl-3.5 pr-9 rounded-[8px] bg-[#FBF8F6] border border-[#DDD1D4] focus:outline-none focus:ring-2 focus:ring-[#133D2E]/25 focus:border-[#133D2E] text-base sm:text-sm">
+                <option value="Registered company (Ltd / LLC)">Registered company (Ltd / LLC)</option>
+                <option value="Sole trader / Individual">Sole trader / Individual (no company)</option>
+                <option value="Web Studio only (no Apple account needed)">Web Studio only (no Apple account needed)</option>
+              </select>
+              <svg class="pointer-events-none w-4 h-4 text-[#43564F] absolute right-3 top-1/2 -translate-y-1/2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </div>
+            <p id="apple-hint" class="text-xs text-[#133D2E] bg-[#F6EEF0] rounded-[8px] p-3 mt-2 leading-relaxed">
+              Great. Apple will show your company/studio name on the App Store. We will help you request your free D-U-N-S number on our 15-minute kickoff call.
+            </p>
+          </div>
+
+          <div>
+            <label for="k-notes" class="block text-xs font-medium text-[#43564F] mb-1">Anything else we should know? (pricing tiers, challenges, launch date)</label>
+            <textarea id="k-notes" name="notes" rows="3" placeholder="Example: 200 members on Patreon at £15/mo, want a 28-day core reset ready for next month." class="w-full p-3.5 rounded-[8px] bg-[#FBF8F6] border border-[#DDD1D4] placeholder:text-[#43564F]/65 focus:outline-none focus:ring-2 focus:ring-[#133D2E]/25 focus:border-[#133D2E] text-base sm:text-sm"></textarea>
+          </div>
+
+          <p id="k-error" class="hidden text-xs text-[#A6354C]"></p>
+
+          <div>
+            <button id="k-submit" type="submit" class="w-full min-h-[46px] px-5 rounded-[8px] text-sm font-medium bg-[#133D2E] text-[#FBF8F6] hover:bg-[#0E2F23] transition">
+              Submit kickoff details
+            </button>
+          </div>
+        </form>
+
+        <div id="kickoff-success" class="hidden bg-[#FFFFFF] border border-[#E3D7DA] rounded-[14px] p-6 space-y-4">
+          <div class="space-y-2">
+            <p id="kickoff-success-title" class="font-display text-xl font-medium text-[#133D2E]">Kickoff details saved.</p>
+            <p id="kickoff-success-msg" class="text-sm text-[#43564F] leading-relaxed">
+              You're all set! Keep an eye on your inbox today for your personal welcome video and our 15-minute setup call link.
+            </p>
+          </div>
+          <div id="kickoff-fallback-actions" class="hidden flex flex-col sm:flex-row gap-2.5">
+            <a id="kickoff-mailto-btn" href="mailto:info@qurek.biz" class="flex-1 min-h-[44px] inline-flex items-center justify-center px-4 rounded-[8px] text-sm font-medium bg-[#133D2E] text-[#FBF8F6] hover:bg-[#0E2F23] transition">
+              Open pre-filled email
+            </a>
+            <button type="button" id="k-copy" onclick="copyKickoff()" class="min-h-[44px] px-4 rounded-[8px] text-sm font-medium border border-[#DDD1D4] text-[#11241D] hover:bg-[#F6EEF0] transition">
+              Copy answers
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5 lg:sticky lg:top-8 space-y-6">
+        <div class="bg-[#133D2E] text-[#FBF8F6] rounded-[14px] p-6 sm:p-7 space-y-5">
+          <h2 class="font-display text-2xl font-medium">Your 4-week launch timeline</h2>
+          <ol class="space-y-4 text-sm">
+            <li class="border-l-2 border-[#F4D3D7]/40 pl-4 space-y-1">
+              <p class="font-mono-spec text-xs text-[#F4D3D7]">Week 1 · Setup</p>
+              <p class="text-[#FBF8F6]/90">15-minute screen-share to connect Stripe, Apple Developer, and Google Play, plus video folder handover.</p>
+            </li>
+            <li class="border-l-2 border-[#F4D3D7]/40 pl-4 space-y-1">
+              <p class="font-mono-spec text-xs text-[#F4D3D7]">Week 2 · Build &amp; move</p>
+              <p class="text-[#FBF8F6]/90">We style your app in your brand colours and migrate, encode, and tag your initial classes.</p>
+            </li>
+            <li class="border-l-2 border-[#F4D3D7]/40 pl-4 space-y-1">
+              <p class="font-mono-spec text-xs text-[#F4D3D7]">Week 3 · Private preview</p>
+              <p class="text-[#FBF8F6]/90">You test your private build on your phone via TestFlight (or private web link for Web Studio) and approve branding.</p>
+            </li>
+            <li class="border-l-2 border-[#F4D3D7] pl-4 space-y-1">
+              <p class="font-mono-spec text-xs text-[#F4D3D7]">Week 4 · Launch day</p>
+              <p class="text-[#FBF8F6]/90">Store approval, your 30-day Patreon transition kit goes out, and your first paid month begins.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="bg-[#F6EEF0] border border-[#E3D7DA] rounded-[14px] p-6 space-y-2 text-xs text-[#43564F] leading-relaxed">
+          <p class="font-medium text-[#11241D]">Need help right now?</p>
+          <p>Email Nia directly at <a href="mailto:info@qurek.biz" class="underline font-mono-spec text-[#133D2E]">info@qurek.biz</a>. You can also review your <a href="/terms/" class="underline text-[#133D2E]">Founding Studio Agreement</a> anytime.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // Replace REPLACE_WITH_YOUR_ONBOARDING_ID with your Formspree form ID
+    const FORMSPREE_ONBOARDING_ENDPOINT = 'https://formspree.io/f/REPLACE_WITH_YOUR_ONBOARDING_ID';
+
+    function toggleAppleHint(val) {
+      const hint = document.getElementById('apple-hint');
+      if (val.includes('Sole trader')) {
+        hint.textContent = 'Apple lets sole traders enroll as Individual (no D-U-N-S needed) and displays your personal legal name as the App Store seller. We walk you through it on our call.';
+      } else if (val.includes('Web Studio')) {
+        hint.textContent = 'No Apple or Google developer account needed. We only need your Stripe account and custom domain (optional).';
+      } else {
+        hint.textContent = 'Great. Apple will show your company/studio name on the App Store. We will help you request your free D-U-N-S number on our 15-minute kickoff call.';
+      }
+    }
+
+    function buildKickoffSummary() {
+      return `Qurek Studio Kickoff\n\nEmail: ${document.getElementById('k-email').value}\nStudio: ${document.getElementById('k-studio').value}\nTheme: ${document.getElementById('k-theme').value}\nBrand link: ${document.getElementById('k-brand').value}\nVideo folder: ${document.getElementById('k-videos').value}\nEntity: ${document.getElementById('k-entity').value}\nNotes: ${document.getElementById('k-notes').value}`;
+    }
+
+    function copyKickoff() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(buildKickoffSummary()).then(() => {
+          document.getElementById('k-copy').textContent = 'Copied';
+        });
+      }
+    }
+
+    function showKickoffFallback() {
+      const body = buildKickoffSummary();
+      const studio = document.getElementById('k-studio').value.trim() || 'Founding Studio';
+      const subject = encodeURIComponent(`Qurek Studio Kickoff (${studio})`);
+      document.getElementById('kickoff-mailto-btn').href = `mailto:info@qurek.biz?subject=${subject}&body=${encodeURIComponent(body)}`;
+      document.getElementById('k-copy').textContent = 'Copy answers';
+      document.getElementById('kickoff-success-title').textContent = 'One quick step left.';
+      document.getElementById('kickoff-success-msg').innerHTML = `Online form delivery isn't active yet. Click below to send your pre-filled kickoff answers to <span class="font-mono-spec text-[#133D2E]">info@qurek.biz</span>, or copy and paste them into an email reply.`;
+      document.getElementById('kickoff-form').classList.add('hidden');
+      document.getElementById('kickoff-fallback-actions').classList.remove('hidden');
+      document.getElementById('kickoff-success').classList.remove('hidden');
+    }
+
+    async function submitKickoff(e) {
+      e.preventDefault();
+      const err = document.getElementById('k-error');
+      const btn = document.getElementById('k-submit');
+      err.classList.add('hidden');
+
+      if (FORMSPREE_ONBOARDING_ENDPOINT.includes('REPLACE_WITH_YOUR_ONBOARDING_ID')) {
+        showKickoffFallback();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const res = await fetch(FORMSPREE_ONBOARDING_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('k-email').value,
+            studio_name: document.getElementById('k-studio').value,
+            theme_mood: document.getElementById('k-theme').value,
+            brand_link: document.getElementById('k-brand').value,
+            video_folder: document.getElementById('k-videos').value,
+            entity_type: document.getElementById('k-entity').value,
+            notes: document.getElementById('k-notes').value
+          })
+        });
+        if (!res.ok) throw new Error('Failed');
+        document.getElementById('kickoff-success-title').textContent = 'Kickoff details saved.';
+        document.getElementById('kickoff-success-msg').textContent = "You're all set! Keep an eye on your inbox today for your personal welcome video and our 15-minute setup call link.";
+        document.getElementById('kickoff-form').classList.add('hidden');
+        document.getElementById('kickoff-fallback-actions').classList.add('hidden');
+        document.getElementById('kickoff-success').classList.remove('hidden');
+      } catch (ex) {
+        showKickoffFallback();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit kickoff details';
+      }
+    }
+  </script>
+</body>
+</html>
