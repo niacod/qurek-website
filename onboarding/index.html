@@ -40,6 +40,7 @@
     <div class="grid lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-7 space-y-6">
         <form id="kickoff-form" onsubmit="submitKickoff(event)" class="bg-[#FFFFFF] border border-[#E3D7DA] rounded-[14px] p-6 sm:p-8 space-y-5">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
           <div>
             <label for="k-email" class="block text-[15px] leading-snug font-medium text-[#35483F] mb-1.5">The email you signed up with *</label>
             <input id="k-email" name="email" type="email" required placeholder="anna@example.com" class="w-full h-11 px-3.5 rounded-[8px] bg-[#FBF8F6] border border-[#DDD1D4] placeholder:text-[#43564F]/65 focus:outline-none focus:ring-2 focus:ring-[#133D2E]/25 focus:border-[#133D2E] text-base sm:text-sm" />
@@ -154,8 +155,9 @@
   </main>
 
   <script>
-    // Replace REPLACE_WITH_YOUR_ONBOARDING_ID with your Formspree form ID
-    const FORMSPREE_ONBOARDING_ENDPOINT = 'https://formspree.io/f/REPLACE_WITH_YOUR_ONBOARDING_ID';
+    // Both forms go to info@qurek.biz through Web3Forms. This key is meant to be public.
+    const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+    const FORM_KEY = '011c41b0-f13c-4bc3-87dc-8dd4e76fb623';
 
     function toggleAppleHint(val) {
       const hint = document.getElementById('apple-hint');
@@ -199,28 +201,27 @@
       const btn = document.getElementById('k-submit');
       err.classList.add('hidden');
 
-      if (FORMSPREE_ONBOARDING_ENDPOINT.includes('REPLACE_WITH_YOUR_ONBOARDING_ID')) {
-        showKickoffFallback();
-        return;
-      }
-
       btn.disabled = true;
       btn.textContent = 'Saving...';
       try {
-        const res = await fetch(FORMSPREE_ONBOARDING_ENDPOINT, {
+        const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
+            access_key: FORM_KEY,
+            subject: `Welcome form from ${document.getElementById('k-studio').value}`,
+            from_name: 'Qurek website',
+            ...(e.target.botcheck.checked ? { botcheck: true } : {}),
             email: document.getElementById('k-email').value,
-            studio_name: document.getElementById('k-studio').value,
-            theme_mood: document.getElementById('k-theme').value,
+            app_name: document.getElementById('k-studio').value,
+            look: document.getElementById('k-theme').value,
             brand_link: document.getElementById('k-brand').value,
             video_folder: document.getElementById('k-videos').value,
-            entity_type: document.getElementById('k-entity').value,
+            business_type: document.getElementById('k-entity').value,
             notes: document.getElementById('k-notes').value
           })
         });
-        if (!res.ok) throw new Error('Failed');
+        if (!res.ok || !(await res.json()).success) throw new Error('Failed');
         document.getElementById('kickoff-success-title').textContent = 'Got it, thanks!';
         document.getElementById('kickoff-success-msg').textContent = "We\u2019ll email you within a week with what happens next and a link to book your 15-minute call.";
         document.getElementById('kickoff-form').classList.add('hidden');

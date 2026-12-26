@@ -966,7 +966,7 @@
   </footer>
 
   <!-- ================================================================ -->
-  <!-- FREE PREVIEW REQUEST MODAL (FORMSPREE + HONEST FALLBACK)         -->
+  <!-- FREE PREVIEW REQUEST MODAL (WEB3FORMS, WITH EMAIL AS A BACKUP)         -->
   <!-- ================================================================ -->
   <div class="dock" id="dock"><button type="button" class="dock-btn" onclick="openModal('general')">Get a free preview</button></div>
 
@@ -984,6 +984,7 @@
       </p>
 
       <form id="preview-form" onsubmit="submitPreviewForm(event)" class="space-y-3.5">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
         <input type="hidden" id="lead-plan" name="plan" value="Not sure yet" />
         <input type="hidden" id="lead-currency" name="currency" value="GBP" />
 
@@ -1050,8 +1051,9 @@
   </div>
 
   <script>
-    // Replace REPLACE_WITH_YOUR_ID with your free Formspree form ID (e.g. https://formspree.io/f/xabcde12)
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/REPLACE_WITH_YOUR_ID';
+    // Both forms go to info@qurek.biz through Web3Forms. This key is meant to be public.
+    const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+    const FORM_KEY = '011c41b0-f13c-4bc3-87dc-8dd4e76fb623';
 
     let currency = window.qurekCurrency;
     let modalTier = 'general';
@@ -1264,26 +1266,25 @@
       }
       errEl.classList.add('hidden');
 
-      if (FORMSPREE_ENDPOINT.includes('REPLACE_WITH_YOUR_ID')) {
-        showManualFallback();
-        return;
-      }
-
       btn.disabled = true;
       btn.textContent = 'Sending...';
       try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
+        const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
+            access_key: FORM_KEY,
+            subject: `Free preview request from ${name}`,
+            from_name: 'Qurek website',
+            ...(event.target.botcheck.checked ? { botcheck: true } : {}),
             email,
             name,
-            current_link: link,
+            link,
             plan: document.getElementById('lead-plan-select').value,
             currency
           })
         });
-        if (!res.ok) throw new Error('Submission failed');
+        if (!res.ok || !(await res.json()).success) throw new Error('Submission failed');
         document.getElementById('preview-success-title').textContent = 'Got it, thanks!';
         document.getElementById('preview-success-msg').textContent = `We'll email ${email} within a week.`;
         document.getElementById('preview-form').classList.add('hidden');
